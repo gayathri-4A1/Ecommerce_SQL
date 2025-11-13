@@ -1,0 +1,62 @@
+CREATE DATABASE ecommerce_db;
+USE ecommerce_db;
+
+-- USERS TABLE
+CREATE TABLE users (
+    user_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    email VARCHAR(150),
+    phone VARCHAR(20)
+);
+
+-- PRODUCTS TABLE
+CREATE TABLE products (
+    product_id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(150),
+    description VARCHAR(255),
+    category VARCHAR(100),
+    price DECIMAL(10,2)
+);
+
+-- ORDERS TABLE
+CREATE TABLE orders (
+    order_id INT AUTO_INCREMENT PRIMARY KEY,
+    user_id INT,
+    order_date DATE,
+    status VARCHAR(50),
+    FOREIGN KEY (user_id) REFERENCES users(user_id)
+);
+
+-- PAYMENTS TABLE
+CREATE TABLE payments (
+    payment_id INT AUTO_INCREMENT PRIMARY KEY,
+    order_id INT,
+    amount DECIMAL(10,2),
+    method VARCHAR(50),
+    payment_date DATE,
+    FOREIGN KEY (order_id) REFERENCES orders(order_id)
+);
+
+-- INSERT USERS
+INSERT INTO users (name, email, phone) VALUES
+('Gayathri', 'gayu@example.com', '9876543210'),
+('Priya', 'priya@example.com', '9876543211'),
+('Ravi', 'ravi@example.com', '9876543212');
+
+-- INSERT PRODUCTS
+INSERT INTO products (name, description, category, price) VALUES
+('iPhone 15', 'Apple premium phone', 'Electronics', 79999),
+('Kurti', 'Women cotton kurti', 'Fashion', 499),
+('Boat Earphones', 'Bluetooth earphones', 'Electronics', 999);
+
+-- INSERT ORDERS
+INSERT INTO orders (user_id, order_date, status) VALUES
+(1, '2025-01-01', 'Delivered'),
+(2, '2025-01-03', 'Shipped'),
+(3, '2025-01-05', 'Pending');
+
+-- INSERT PAYMENTS
+INSERT INTO payments (order_id, amount, method, payment_date) VALUES
+(1, 79999, 'UPI', '2025-01-01'),
+(2, 999, 'Card', '2025-01-03'),
+(3, 499, 'COD', '2025-01-05');
